@@ -1,0 +1,5168 @@
+{
+  "name": "Microsoft Fabric Platform",
+  "description": "A canonical map of Microsoft Fabric workloads, REST-managed item types, shared platform dependencies, readiness gates, and Fabric IQ integrations. Tenant evidence is intentionally not included.",
+  "entityTypes": [
+    {
+      "id": "fabric-tenant-setting",
+      "name": "FabricTenantSetting",
+      "description": "The Users can create Fabric items switch evaluated at tenant, security-group, and capacity scope.",
+      "icon": "🎚️",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "setting_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "scope",
+          "type": "enum",
+          "values": [
+            "tenant",
+            "security_group",
+            "capacity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fabric-capacity",
+      "name": "FabricCapacity",
+      "description": "A tenant resource pool whose SKU and state determine available Fabric compute.",
+      "icon": "🧮",
+      "color": "#0078D4",
+      "properties": [
+        {
+          "name": "capacity_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "sku",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "enum",
+          "values": [
+            "active",
+            "paused",
+            "deleted"
+          ]
+        },
+        {
+          "name": "region",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "fabric-workspace",
+      "name": "FabricWorkspace",
+      "description": "A container for Fabric items that is assigned to a capacity or Power BI workspace type.",
+      "icon": "🗂️",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "workspace_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "capacity_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "workspace-role",
+      "name": "WorkspaceRole",
+      "description": "A principal assignment controlling what can be viewed, created, modified, shared, or administered in a workspace.",
+      "icon": "🔐",
+      "color": "#8661C5",
+      "properties": [
+        {
+          "name": "assignment_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "principal_id",
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "type": "enum",
+          "values": [
+            "Admin",
+            "Member",
+            "Contributor",
+            "Viewer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supported-region",
+      "name": "SupportedRegion",
+      "description": "A capacity region in which the selected Fabric workload and required features are available.",
+      "icon": "🌐",
+      "color": "#00A4EF",
+      "properties": [
+        {
+          "name": "region_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "workload_id",
+          "type": "string"
+        },
+        {
+          "name": "available",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "power-bi-license",
+      "name": "PowerBILicense",
+      "description": "A per-user license whose required level depends on the Power BI action and capacity SKU.",
+      "icon": "🪪",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "license_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "license_type",
+          "type": "enum",
+          "values": [
+            "Free",
+            "Pro",
+            "PPU",
+            "Trial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-lake",
+      "name": "OneLake",
+      "description": "The tenant-wide logical data lake and shared storage foundation for Microsoft Fabric workloads.",
+      "icon": "🌊",
+      "color": "#0078D4",
+      "properties": [
+        {
+          "name": "onelake_id",
+          "type": "string",
+          "isIdentifier": true
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "name": "Connection",
+      "description": "A tenant connection definition used by Fabric items to reach a data source.",
+      "icon": "🔌",
+      "color": "#498205",
+      "properties": [
+        {
+          "name": "connection_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "connection_type",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway",
+      "description": "A gateway that brokers access from Fabric to supported network or on-premises data sources.",
+      "icon": "🌉",
+      "color": "#CA5010",
+      "properties": [
+        {
+          "name": "gateway_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "gateway_state",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "power-bi",
+      "name": "PowerBI",
+      "description": "The Fabric workload for semantic models, reports, dashboards, and shared business intelligence.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "description": "The Fabric workload for operational databases and continuously mirrored data in OneLake.",
+      "icon": "🗄️",
+      "color": "#0078D4",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-factory",
+      "name": "DataFactory",
+      "description": "The Fabric workload for ingesting, preparing, transforming, and orchestrating data.",
+      "icon": "🏭",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "industry-solutions",
+      "name": "IndustrySolutions",
+      "description": "The Fabric workload family for industry-specific data, analytics, and decision solutions.",
+      "icon": "🏢",
+      "color": "#8661C5",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "real-time-intelligence",
+      "name": "RealTimeIntelligence",
+      "description": "The Fabric workload for ingesting, analyzing, visualizing, and acting on data in motion.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "name": "DataEngineering",
+      "description": "The Fabric workload for large-scale data processing with Spark, lakehouses, notebooks, and jobs.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-science",
+      "name": "DataScience",
+      "description": "The Fabric workload for building, tracking, and operationalizing machine-learning models.",
+      "icon": "🧪",
+      "color": "#B4009E",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-warehouse",
+      "name": "DataWarehouse",
+      "description": "The Fabric workload for governed SQL analytics with independently scalable compute and storage.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq",
+      "name": "FabricIQ",
+      "description": "The preview Fabric workload for unifying business semantics across data, models, and systems.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "workload_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-pipeline",
+      "name": "DataPipeline",
+      "description": "A DataPipeline item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏭",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "mounted-data-factory",
+      "name": "MountedDataFactory",
+      "description": "A MountedDataFactory item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏭",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "copy-job",
+      "name": "CopyJob",
+      "description": "A CopyJob item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏭",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "data-build-tool-job",
+      "name": "DataBuildToolJob",
+      "description": "A DataBuildToolJob item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏭",
+      "color": "#D83B01",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "azure-databricks-storage",
+      "name": "AzureDatabricksStorage",
+      "description": "A AzureDatabricksStorage item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition definition-only; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "name": "Environment",
+      "description": "A Environment item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "graphql-api",
+      "name": "GraphQLApi",
+      "description": "A GraphQLApi item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition definition-only; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "lakehouse",
+      "name": "Lakehouse",
+      "description": "A Lakehouse item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "notebook",
+      "name": "Notebook",
+      "description": "A Notebook item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-database",
+      "name": "SnowflakeDatabase",
+      "description": "A SnowflakeDatabase item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "spark-job-definition",
+      "name": "SparkJobDefinition",
+      "description": "A SparkJobDefinition item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚙️",
+      "color": "#005A9E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "ml-model",
+      "name": "MLModel",
+      "description": "A MLModel item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition no; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "🧪",
+      "color": "#B4009E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "ml-experiment",
+      "name": "MLExperiment",
+      "description": "A MLExperiment item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition no; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "🧪",
+      "color": "#B4009E",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "datamart",
+      "name": "Datamart",
+      "description": "A Datamart item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition no; service principal no; get no; update no; delete no; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "mirrored-azure-databricks-catalog",
+      "name": "MirroredDatabricksCatalog",
+      "description": "A MirroredDatabricksCatalog item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "mirrored-catalog",
+      "name": "MirroredCatalog",
+      "description": "A MirroredCatalog item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "mirrored-database",
+      "name": "MirroredDatabase",
+      "description": "A MirroredDatabase item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "mirrored-warehouse",
+      "name": "MirroredWarehouse",
+      "description": "A MirroredWarehouse item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition no; service principal no; get no; update no; delete no; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "sql-endpoint",
+      "name": "SQLEndpoint",
+      "description": "A SQLEndpoint item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition no; service principal no; get no; update no; delete no; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "description": "A Warehouse item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition no; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🏛️",
+      "color": "#4F6BED",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "ontology",
+      "name": "Ontology",
+      "description": "A Ontology item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "description": "A Fabric IQ item for collaborative planning, forecasting, and reporting over a shared data foundation.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "name": "Graph",
+      "description": "A Fabric IQ item for storing and querying connected data with nodes, edges, and traversals.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "data-agent",
+      "name": "DataAgent",
+      "description": "A Fabric IQ item that answers natural-language questions over Fabric data for a specific domain.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "operations-agent",
+      "name": "OperationsAgent",
+      "description": "A Fabric IQ item that monitors real-time data and recommends governed business actions.",
+      "icon": "🧠",
+      "color": "#C239B3",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "description": "A Dashboard item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition no; service principal no; get no; update no; delete no; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "dataflow",
+      "name": "Dataflow",
+      "description": "The source page names Dataflow as unsupported for every API, but its Power BI table marks Dataflow operations as supported.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "org-app",
+      "name": "OrgApp",
+      "description": "A OrgApp item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition definition-only; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "org-app-audience",
+      "name": "OrgAppAudience",
+      "description": "A OrgAppAudience item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition definition-only; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "paginated-report",
+      "name": "PaginatedReport",
+      "description": "A PaginatedReport item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": "Report",
+      "description": "A Report item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "semantic-model",
+      "name": "SemanticModel",
+      "description": "A SemanticModel item type listed by the Fabric Item REST API.; API support: create without definition no; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "scorecard",
+      "name": "Scorecard",
+      "description": "A Power BI item that the Fabric item-management page explicitly identifies as unsupported by every Item API.; API support: create without definition no; create with payload or definition no; service principal no; get no; update no; delete no; list no.",
+      "icon": "📊",
+      "color": "#F2C811",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "digital-twin-builder",
+      "name": "DigitalTwinBuilder",
+      "description": "A DigitalTwinBuilder item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "digital-twin-builder-flow",
+      "name": "DigitalTwinBuilderFlow",
+      "description": "A DigitalTwinBuilderFlow item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "eventhouse",
+      "name": "Eventhouse",
+      "description": "A Eventhouse item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "eventstream",
+      "name": "Eventstream",
+      "description": "A Eventstream item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "graph-query-set",
+      "name": "GraphQuerySet",
+      "description": "A GraphQuerySet item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "kql-database",
+      "name": "KQLDatabase",
+      "description": "A KQLDatabase item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "kql-queryset",
+      "name": "KQLQueryset",
+      "description": "A KQLQueryset item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "kql-dashboard",
+      "name": "KQLDashboard",
+      "description": "A KQLDashboard item type listed by the Fabric Item REST API.; API support: create without definition yes; create with payload or definition yes; service principal yes; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "reflex",
+      "name": "Reflex",
+      "description": "The Real-Time Intelligence item also known as Activator.; API support: create without definition yes; create with payload or definition yes; service principal no; get yes; update yes; delete yes; list yes.",
+      "icon": "⚡",
+      "color": "#008272",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        },
+        {
+          "name": "rest_create_empty",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_create_definition",
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "definition-only"
+          ]
+        },
+        {
+          "name": "rest_service_principal",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_get",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_update",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_delete",
+          "type": "boolean"
+        },
+        {
+          "name": "rest_list",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "sql-database",
+      "name": "SQLDatabase",
+      "description": "A Fabric-native relational transactional database managed through the dedicated SQL Database REST API.",
+      "icon": "🗄️",
+      "color": "#0078D4",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cosmos-db-database",
+      "name": "CosmosDBDatabase",
+      "description": "A Fabric-native NoSQL transactional database whose definition describes its Cosmos DB containers.",
+      "icon": "🗄️",
+      "color": "#0078D4",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        },
+        {
+          "name": "api_type",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "healthcare-data-solutions",
+      "name": "HealthcareDataSolutions",
+      "description": "Microsoft Fabric industry solutions for transforming healthcare data into forms suitable for analytics and AI.",
+      "icon": "🏢",
+      "color": "#8661C5",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "dax-copilot-integration",
+      "name": "DAXCopilotIntegration",
+      "description": "An integration that brings DAX Copilot conversational data into Fabric OneLake and a lakehouse.",
+      "icon": "🏢",
+      "color": "#8661C5",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "nonprofit-data-solutions",
+      "name": "NonprofitDataSolutions",
+      "description": "A preview data architecture and analytics framework with pipelines, notebooks, a medallion lakehouse, and a nonprofit data model.",
+      "icon": "🏢",
+      "color": "#8661C5",
+      "properties": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "isIdentifier": true
+        },
+        {
+          "name": "display_name",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "data-pipeline-belongs-to-data-factory",
+      "name": "belongs_to",
+      "from": "data-pipeline",
+      "to": "data-factory",
+      "cardinality": "many-to-one",
+      "description": "DataPipeline is grouped under DataFactory.",
+      "kind": "containment"
+    },
+    {
+      "id": "mounted-data-factory-belongs-to-data-factory",
+      "name": "belongs_to",
+      "from": "mounted-data-factory",
+      "to": "data-factory",
+      "cardinality": "many-to-one",
+      "description": "MountedDataFactory is grouped under DataFactory.",
+      "kind": "containment"
+    },
+    {
+      "id": "copy-job-belongs-to-data-factory",
+      "name": "belongs_to",
+      "from": "copy-job",
+      "to": "data-factory",
+      "cardinality": "many-to-one",
+      "description": "CopyJob is grouped under DataFactory.",
+      "kind": "containment"
+    },
+    {
+      "id": "data-build-tool-job-belongs-to-data-factory",
+      "name": "belongs_to",
+      "from": "data-build-tool-job",
+      "to": "data-factory",
+      "cardinality": "many-to-one",
+      "description": "DataBuildToolJob is grouped under DataFactory.",
+      "kind": "containment"
+    },
+    {
+      "id": "azure-databricks-storage-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "azure-databricks-storage",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "AzureDatabricksStorage is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "environment-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "environment",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "Environment is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "graphql-api-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "graphql-api",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "GraphQLApi is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "lakehouse-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "lakehouse",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "Lakehouse is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "notebook-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "notebook",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "Notebook is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "snowflake-database-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "snowflake-database",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "SnowflakeDatabase is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "spark-job-definition-belongs-to-data-engineering",
+      "name": "belongs_to",
+      "from": "spark-job-definition",
+      "to": "data-engineering",
+      "cardinality": "many-to-one",
+      "description": "SparkJobDefinition is grouped under DataEngineering.",
+      "kind": "containment"
+    },
+    {
+      "id": "ml-model-belongs-to-data-science",
+      "name": "belongs_to",
+      "from": "ml-model",
+      "to": "data-science",
+      "cardinality": "many-to-one",
+      "description": "MLModel is grouped under DataScience.",
+      "kind": "containment"
+    },
+    {
+      "id": "ml-experiment-belongs-to-data-science",
+      "name": "belongs_to",
+      "from": "ml-experiment",
+      "to": "data-science",
+      "cardinality": "many-to-one",
+      "description": "MLExperiment is grouped under DataScience.",
+      "kind": "containment"
+    },
+    {
+      "id": "datamart-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "datamart",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "Datamart is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "mirrored-azure-databricks-catalog-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "mirrored-azure-databricks-catalog",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "MirroredDatabricksCatalog is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "mirrored-catalog-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "mirrored-catalog",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "MirroredCatalog is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "mirrored-database-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "mirrored-database",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "MirroredDatabase is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "mirrored-warehouse-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "mirrored-warehouse",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "MirroredWarehouse is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "sql-endpoint-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "sql-endpoint",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "SQLEndpoint is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "warehouse-belongs-to-data-warehouse",
+      "name": "belongs_to",
+      "from": "warehouse",
+      "to": "data-warehouse",
+      "cardinality": "many-to-one",
+      "description": "Warehouse is grouped under DataWarehouse.",
+      "kind": "containment"
+    },
+    {
+      "id": "ontology-belongs-to-fabric-iq",
+      "name": "belongs_to",
+      "from": "ontology",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "Ontology is grouped under FabricIQ.",
+      "kind": "containment"
+    },
+    {
+      "id": "plan-belongs-to-fabric-iq",
+      "name": "belongs_to",
+      "from": "plan",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "Plan is grouped under FabricIQ.",
+      "kind": "containment"
+    },
+    {
+      "id": "graph-belongs-to-fabric-iq",
+      "name": "belongs_to",
+      "from": "graph",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "Graph is grouped under FabricIQ.",
+      "kind": "containment"
+    },
+    {
+      "id": "graph-also-part-of-real-time-intelligence",
+      "name": "also_part_of",
+      "from": "graph",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "Graph is also listed in the RealTimeIntelligence workload.",
+      "kind": "association"
+    },
+    {
+      "id": "data-agent-belongs-to-fabric-iq",
+      "name": "belongs_to",
+      "from": "data-agent",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "DataAgent is grouped under FabricIQ.",
+      "kind": "containment"
+    },
+    {
+      "id": "data-agent-also-part-of-data-science",
+      "name": "also_part_of",
+      "from": "data-agent",
+      "to": "data-science",
+      "cardinality": "many-to-one",
+      "description": "DataAgent is also listed in the DataScience workload.",
+      "kind": "association"
+    },
+    {
+      "id": "operations-agent-belongs-to-fabric-iq",
+      "name": "belongs_to",
+      "from": "operations-agent",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "OperationsAgent is grouped under FabricIQ.",
+      "kind": "containment"
+    },
+    {
+      "id": "operations-agent-also-part-of-real-time-intelligence",
+      "name": "also_part_of",
+      "from": "operations-agent",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "OperationsAgent is also listed in the RealTimeIntelligence workload.",
+      "kind": "association"
+    },
+    {
+      "id": "dashboard-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "dashboard",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "Dashboard is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "dataflow-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "dataflow",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "Dataflow is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "org-app-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "org-app",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "OrgApp is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "org-app-audience-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "org-app-audience",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "OrgAppAudience is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "paginated-report-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "paginated-report",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "PaginatedReport is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "report-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "report",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "Report is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "semantic-model-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "semantic-model",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "SemanticModel is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "semantic-model-also-part-of-fabric-iq",
+      "name": "also_part_of",
+      "from": "semantic-model",
+      "to": "fabric-iq",
+      "cardinality": "many-to-one",
+      "description": "SemanticModel is also listed in the FabricIQ workload.",
+      "kind": "association"
+    },
+    {
+      "id": "scorecard-belongs-to-power-bi",
+      "name": "belongs_to",
+      "from": "scorecard",
+      "to": "power-bi",
+      "cardinality": "many-to-one",
+      "description": "Scorecard is grouped under PowerBI.",
+      "kind": "containment"
+    },
+    {
+      "id": "digital-twin-builder-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "digital-twin-builder",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "DigitalTwinBuilder is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "digital-twin-builder-flow-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "digital-twin-builder-flow",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "DigitalTwinBuilderFlow is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "eventhouse-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "eventhouse",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "Eventhouse is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "eventstream-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "eventstream",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "Eventstream is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "graph-query-set-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "graph-query-set",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "GraphQuerySet is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "kql-database-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "kql-database",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "KQLDatabase is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "kql-queryset-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "kql-queryset",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "KQLQueryset is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "kql-dashboard-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "kql-dashboard",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "KQLDashboard is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "reflex-belongs-to-real-time-intelligence",
+      "name": "belongs_to",
+      "from": "reflex",
+      "to": "real-time-intelligence",
+      "cardinality": "many-to-one",
+      "description": "Reflex is grouped under RealTimeIntelligence.",
+      "kind": "containment"
+    },
+    {
+      "id": "power-bi-requires-workspace",
+      "name": "requires",
+      "from": "power-bi",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "Power BI Item REST API operations target items in a workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/rest/api/fabric/articles/item-management/item-management-overview",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists for the intended Power BI item operation."
+      }
+    },
+    {
+      "id": "power-bi-requires-write-role",
+      "name": "requires",
+      "from": "power-bi",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "Creating or modifying Power BI workspace content requires a write-capable role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has a workspace role and item permissions that allow the intended operation."
+      }
+    },
+    {
+      "id": "power-bi-license-advisory",
+      "name": "requires",
+      "from": "power-bi",
+      "to": "power-bi-license",
+      "cardinality": "many-to-one",
+      "description": "Power BI per-user licensing depends on the action and capacity SKU.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": false,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "condition": "Confirm that the principal's per-user license and capacity SKU support the intended create, share, or view action."
+      }
+    },
+    {
+      "id": "databases-requires-fabric-setting",
+      "name": "requires",
+      "from": "databases",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "Databases item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "databases-requires-capacity",
+      "name": "requires",
+      "from": "databases",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "Databases items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "databases-requires-workspace",
+      "name": "requires",
+      "from": "databases",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "Databases items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "databases-requires-write-role",
+      "name": "requires",
+      "from": "databases",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "Databases item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "databases-requires-supported-region",
+      "name": "requires",
+      "from": "databases",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "Databases availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "data-factory-requires-fabric-setting",
+      "name": "requires",
+      "from": "data-factory",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "DataFactory item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "data-factory-requires-capacity",
+      "name": "requires",
+      "from": "data-factory",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "DataFactory items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "data-factory-requires-workspace",
+      "name": "requires",
+      "from": "data-factory",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "DataFactory items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "data-factory-requires-write-role",
+      "name": "requires",
+      "from": "data-factory",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "DataFactory item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "data-factory-requires-supported-region",
+      "name": "requires",
+      "from": "data-factory",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "DataFactory availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "industry-solutions-requires-fabric-setting",
+      "name": "requires",
+      "from": "industry-solutions",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "industry-solutions-requires-capacity",
+      "name": "requires",
+      "from": "industry-solutions",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "industry-solutions-requires-workspace",
+      "name": "requires",
+      "from": "industry-solutions",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "industry-solutions-requires-write-role",
+      "name": "requires",
+      "from": "industry-solutions",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "industry-solutions-requires-supported-region",
+      "name": "requires",
+      "from": "industry-solutions",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "real-time-intelligence-requires-fabric-setting",
+      "name": "requires",
+      "from": "real-time-intelligence",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "real-time-intelligence-requires-capacity",
+      "name": "requires",
+      "from": "real-time-intelligence",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "real-time-intelligence-requires-workspace",
+      "name": "requires",
+      "from": "real-time-intelligence",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "real-time-intelligence-requires-write-role",
+      "name": "requires",
+      "from": "real-time-intelligence",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "real-time-intelligence-requires-supported-region",
+      "name": "requires",
+      "from": "real-time-intelligence",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "data-engineering-requires-fabric-setting",
+      "name": "requires",
+      "from": "data-engineering",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "data-engineering-requires-capacity",
+      "name": "requires",
+      "from": "data-engineering",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "data-engineering-requires-workspace",
+      "name": "requires",
+      "from": "data-engineering",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "data-engineering-requires-write-role",
+      "name": "requires",
+      "from": "data-engineering",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "data-engineering-requires-supported-region",
+      "name": "requires",
+      "from": "data-engineering",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "data-science-requires-fabric-setting",
+      "name": "requires",
+      "from": "data-science",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "DataScience item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "data-science-requires-capacity",
+      "name": "requires",
+      "from": "data-science",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "DataScience items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "data-science-requires-workspace",
+      "name": "requires",
+      "from": "data-science",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "DataScience items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "data-science-requires-write-role",
+      "name": "requires",
+      "from": "data-science",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "DataScience item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "data-science-requires-supported-region",
+      "name": "requires",
+      "from": "data-science",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "DataScience availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "data-warehouse-requires-fabric-setting",
+      "name": "requires",
+      "from": "data-warehouse",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "data-warehouse-requires-capacity",
+      "name": "requires",
+      "from": "data-warehouse",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "data-warehouse-requires-workspace",
+      "name": "requires",
+      "from": "data-warehouse",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "data-warehouse-requires-write-role",
+      "name": "requires",
+      "from": "data-warehouse",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "data-warehouse-requires-supported-region",
+      "name": "requires",
+      "from": "data-warehouse",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "fabric-iq-requires-fabric-setting",
+      "name": "requires",
+      "from": "fabric-iq",
+      "to": "fabric-tenant-setting",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ item creation is governed by the Fabric tenant and capacity switch.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "tenant",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/fabric-switch",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.tenant.create-items-enabled",
+        "condition": "\"Users can create Fabric items\" is enabled for the principal at tenant or capacity scope, without an excluding security-group rule."
+      }
+    },
+    {
+      "id": "fabric-iq-requires-capacity",
+      "name": "requires",
+      "from": "fabric-iq",
+      "to": "fabric-capacity",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ items require a compatible Fabric-backed workspace capacity.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "capacity",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.capacity.active",
+        "condition": "The target workspace is assigned to a Fabric F SKU, Fabric Trial, or Power BI Premium capacity with Fabric enabled."
+      }
+    },
+    {
+      "id": "fabric-iq-requires-workspace",
+      "name": "requires",
+      "from": "fabric-iq",
+      "to": "fabric-workspace",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ items are created and managed in a Fabric workspace.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "workspace",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/licenses",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.assigned",
+        "condition": "A target workspace exists and is assigned to the capacity selected for this deployment."
+      }
+    },
+    {
+      "id": "fabric-iq-requires-write-role",
+      "name": "requires",
+      "from": "fabric-iq",
+      "to": "workspace-role",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ item creation or modification requires a write-capable workspace role.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "principal",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/fundamentals/roles-workspaces",
+        "verifiedOn": "2026-08-05",
+        "evidenceKey": "fabric.workspace.write-role",
+        "condition": "The principal has Admin, Member, or Contributor in the target workspace for create or modify operations."
+      }
+    },
+    {
+      "id": "fabric-iq-requires-supported-region",
+      "name": "requires",
+      "from": "fabric-iq",
+      "to": "supported-region",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ availability can vary by capacity region.",
+      "kind": "dependency",
+      "requirement": {
+        "scope": "region",
+        "blocking": true,
+        "sourceUrl": "https://learn.microsoft.com/fabric/admin/region-availability",
+        "verifiedOn": "2026-08-05",
+        "condition": "The target workload and required features are available in the selected capacity region."
+      }
+    },
+    {
+      "id": "power-bi-uses-onelake",
+      "name": "uses_onelake",
+      "from": "power-bi",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "PowerBI operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "databases-uses-onelake",
+      "name": "uses_onelake",
+      "from": "databases",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "Databases operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "data-factory-uses-onelake",
+      "name": "uses_onelake",
+      "from": "data-factory",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "DataFactory operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "industry-solutions-uses-onelake",
+      "name": "uses_onelake",
+      "from": "industry-solutions",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "IndustrySolutions operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "real-time-intelligence-uses-onelake",
+      "name": "uses_onelake",
+      "from": "real-time-intelligence",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "RealTimeIntelligence operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "data-engineering-uses-onelake",
+      "name": "uses_onelake",
+      "from": "data-engineering",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "DataEngineering operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "data-science-uses-onelake",
+      "name": "uses_onelake",
+      "from": "data-science",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "DataScience operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "data-warehouse-uses-onelake",
+      "name": "uses_onelake",
+      "from": "data-warehouse",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "DataWarehouse operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "fabric-iq-uses-onelake",
+      "name": "uses_onelake",
+      "from": "fabric-iq",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "FabricIQ operates over the shared OneLake foundation described by the Microsoft Fabric overview.",
+      "kind": "dependency"
+    },
+    {
+      "id": "semantic-model-generates-or-aligns-ontology",
+      "name": "generates_or_aligns",
+      "from": "semantic-model",
+      "to": "ontology",
+      "cardinality": "many-to-many",
+      "description": "Fabric IQ ontologies can be generated from or aligned with Power BI semantic models.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/iq/ontology/concepts-generate",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "graph-visualizes-ontology",
+      "name": "visualizes",
+      "from": "graph",
+      "to": "ontology",
+      "cardinality": "many-to-one",
+      "description": "The Fabric Graph experience integrates with ontology for a visual representation of business concepts.",
+      "kind": "integration"
+    },
+    {
+      "id": "graph-uses-onelake-data",
+      "name": "uses_data_from",
+      "from": "graph",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "description": "Fabric Graph models and queries structured data directly in OneLake without a separate graph database copy.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/graph/overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-grounded-by-ontology",
+      "name": "grounded_by",
+      "from": "data-agent",
+      "to": "ontology",
+      "cardinality": "many-to-many",
+      "description": "Fabric data agents can use ontology as shared business grounding.",
+      "kind": "integration"
+    },
+    {
+      "id": "data-agent-uses-kql-database",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can use an Eventhouse KQL database as a KQL data source and query its selected schema in place.",
+      "kind": "integration"
+    },
+    {
+      "id": "data-agent-uses-lakehouse",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can query selected Lakehouse tables through their SQL analytics endpoint.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-warehouse",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can query selected Fabric Warehouse tables with T-SQL.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-sql-database",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "sql-database",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can use a Fabric SQL Database as a SQL data source.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-mirrored-database",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "mirrored-database",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can query selected tables in a mirrored database as a SQL data source.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-semantic-model",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "semantic-model",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can query Power BI semantic models through their XMLA endpoint with DAX.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-graph",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "graph",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can use a Graph model as a data source and query it with GQL.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-agent-uses-graph-query-set",
+      "name": "uses_data_from",
+      "from": "data-agent",
+      "to": "graph-query-set",
+      "cardinality": "many-to-many",
+      "description": "A Fabric data agent can use a Graph queryset as a graph data source for GQL-backed answers.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/data-agent-add-datasources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "operations-agent-grounded-by-ontology",
+      "name": "grounded_by",
+      "from": "operations-agent",
+      "to": "ontology",
+      "cardinality": "many-to-many",
+      "description": "Operations agents can use ontology concepts and rules to reason over live data.",
+      "kind": "integration"
+    },
+    {
+      "id": "operations-agent-monitors-eventhouse",
+      "name": "monitors",
+      "from": "operations-agent",
+      "to": "eventhouse",
+      "cardinality": "many-to-many",
+      "description": "An Operations Agent can monitor real-time data from an Eventhouse.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "operations-agent-uses-kql-database",
+      "name": "uses_data_from",
+      "from": "operations-agent",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "An Operations Agent can run rule queries against a KQL database in its selected Eventhouse.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "operations-agent-runs-notebook",
+      "name": "runs",
+      "from": "operations-agent",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "description": "An Operations Agent can run a Fabric notebook as an approved Fabric item action.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-actions#fabric-item-action",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "operations-agent-runs-data-pipeline",
+      "name": "runs",
+      "from": "operations-agent",
+      "to": "data-pipeline",
+      "cardinality": "many-to-many",
+      "description": "An Operations Agent can run a Fabric data pipeline as an approved Fabric item action.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-actions#fabric-item-action",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "plan-connects-to-semantic-model",
+      "name": "connects_to",
+      "from": "plan",
+      "to": "semantic-model",
+      "cardinality": "many-to-many",
+      "description": "Plan connects to semantic models so dimensions and measures flow into planning sheets.",
+      "kind": "integration"
+    },
+    {
+      "id": "plan-writes-to-sql-database",
+      "name": "writes_to",
+      "from": "plan",
+      "to": "sql-database",
+      "cardinality": "many-to-one",
+      "description": "Fabric Plan can write planning results back to a SQL database in Fabric.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/iq/plan/overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "ontology-uses-lakehouse-data",
+      "name": "uses_data_from",
+      "from": "ontology",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "description": "Fabric IQ can ground ontology context in lakehouse data unified through OneLake.",
+      "kind": "data-flow"
+    },
+    {
+      "id": "ontology-uses-eventhouse-data",
+      "name": "uses_data_from",
+      "from": "ontology",
+      "to": "eventhouse",
+      "cardinality": "many-to-many",
+      "description": "Fabric IQ can ground ontology context in real-time Eventhouse data.",
+      "kind": "data-flow"
+    },
+    {
+      "id": "ontology-uses-onelake-data",
+      "name": "uses_data_from",
+      "from": "ontology",
+      "to": "one-lake",
+      "cardinality": "many-to-many",
+      "description": "Fabric Ontology binds entity and relationship properties to static and time-series data in OneLake.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/iq/ontology/how-to-bind-data",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-pipeline-orchestrates-notebook",
+      "name": "orchestrates",
+      "from": "data-pipeline",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "description": "Data Factory can schedule and orchestrate Data Engineering notebooks.",
+      "kind": "integration"
+    },
+    {
+      "id": "data-pipeline-orchestrates-spark-job",
+      "name": "orchestrates",
+      "from": "data-pipeline",
+      "to": "spark-job-definition",
+      "cardinality": "many-to-many",
+      "description": "Data Factory can schedule and orchestrate Spark job definitions.",
+      "kind": "integration"
+    },
+    {
+      "id": "data-pipeline-uses-connection",
+      "name": "uses_connection",
+      "from": "data-pipeline",
+      "to": "connection",
+      "cardinality": "many-to-many",
+      "description": "A data pipeline can use tenant connection definitions for its data sources and destinations.",
+      "kind": "integration"
+    },
+    {
+      "id": "copy-job-uses-connection",
+      "name": "uses_connection",
+      "from": "copy-job",
+      "to": "connection",
+      "cardinality": "many-to-many",
+      "description": "A copy job can use tenant connection definitions for its data sources and destinations.",
+      "kind": "integration"
+    },
+    {
+      "id": "connection-uses-gateway",
+      "name": "uses_gateway",
+      "from": "connection",
+      "to": "gateway",
+      "cardinality": "many-to-one",
+      "description": "A connection can use a gateway when its data source requires brokered network access.",
+      "kind": "integration"
+    },
+    {
+      "id": "eventstream-streams-into-kql-database",
+      "name": "streams_into",
+      "from": "eventstream",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "An Eventstream can route real-time events into a KQL database table through an Eventhouse destination.",
+      "kind": "data-flow"
+    },
+    {
+      "id": "eventstream-streams-into-eventhouse",
+      "name": "streams_into",
+      "from": "eventstream",
+      "to": "eventhouse",
+      "cardinality": "many-to-many",
+      "description": "An Eventstream can transform and land streaming events in an Eventhouse destination.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/get-started-with-real-time-intelligence#core-real-time-intelligence-components-youll-use-in-most-solutions",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "eventhouse-contains-kql-database",
+      "name": "contains",
+      "from": "eventhouse",
+      "to": "kql-database",
+      "cardinality": "one-to-many",
+      "description": "An Eventhouse can contain multiple KQL databases for storing and querying event data.",
+      "kind": "integration"
+    },
+    {
+      "id": "kql-queryset-queries-kql-database",
+      "name": "queries",
+      "from": "kql-queryset",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "A KQL queryset can connect to one or more KQL databases and run saved KQL queries against them.",
+      "kind": "integration"
+    },
+    {
+      "id": "kql-queryset-builds-report",
+      "name": "builds_report",
+      "from": "kql-queryset",
+      "to": "report",
+      "cardinality": "one-to-many",
+      "description": "KQL queryset output can be used as the semantic model for one or more Power BI reports.",
+      "kind": "integration"
+    },
+    {
+      "id": "kql-queryset-saves-to-kql-dashboard",
+      "name": "saves_query_to",
+      "from": "kql-queryset",
+      "to": "kql-dashboard",
+      "cardinality": "many-to-many",
+      "description": "A KQL queryset query can be saved as a tile in a new or existing Real-Time Dashboard.",
+      "kind": "integration"
+    },
+    {
+      "id": "kql-dashboard-queries-kql-database",
+      "name": "queries",
+      "from": "kql-dashboard",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "A Real-Time Dashboard uses reusable data-source references to Eventhouse KQL databases for its tile queries.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/dashboard-real-time-create#add-data-source",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "kql-queryset-triggers-reflex",
+      "name": "triggers",
+      "from": "kql-queryset",
+      "to": "reflex",
+      "cardinality": "many-to-many",
+      "description": "A KQL Queryset can create an Activator alert that evaluates query results and triggers configured actions.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "graph-query-set-queries-graph",
+      "name": "queries",
+      "from": "graph-query-set",
+      "to": "graph",
+      "cardinality": "many-to-one",
+      "description": "A Graph Query Set stores queries for the Graph item identified by its graph instance object ID.",
+      "kind": "integration"
+    },
+    {
+      "id": "eventstream-streams-to-reflex",
+      "name": "streams_to",
+      "from": "eventstream",
+      "to": "reflex",
+      "cardinality": "many-to-many",
+      "description": "An Eventstream can use Activator, represented by the Reflex item type, as a destination for real-time events.",
+      "kind": "data-flow"
+    },
+    {
+      "id": "reflex-triggers-data-pipeline",
+      "name": "triggers",
+      "from": "reflex",
+      "to": "data-pipeline",
+      "cardinality": "many-to-many",
+      "description": "An Activator rule can launch a Fabric data pipeline when its condition is met.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "reflex-triggers-dataflow",
+      "name": "triggers",
+      "from": "reflex",
+      "to": "dataflow",
+      "cardinality": "many-to-many",
+      "description": "An Activator rule can launch a Fabric Dataflow when its condition is met.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "reflex-triggers-spark-job-definition",
+      "name": "triggers",
+      "from": "reflex",
+      "to": "spark-job-definition",
+      "cardinality": "many-to-many",
+      "description": "An Activator rule can launch a Fabric Spark job definition when its condition is met.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "reflex-triggers-notebook",
+      "name": "triggers",
+      "from": "reflex",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "description": "An Activator rule can launch a Fabric notebook when its condition is met.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "reflex-triggers-copy-job",
+      "name": "triggers",
+      "from": "reflex",
+      "to": "copy-job",
+      "cardinality": "many-to-many",
+      "description": "An Activator rule can launch a Fabric Copy job when its condition is met.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-flow-references-digital-twin-builder",
+      "name": "references",
+      "from": "digital-twin-builder-flow",
+      "to": "digital-twin-builder",
+      "cardinality": "many-to-one",
+      "description": "A Digital Twin Builder Flow carries a required item reference to the Digital Twin Builder it serves.",
+      "kind": "integration"
+    },
+    {
+      "id": "sql-database-belongs-to-databases",
+      "name": "belongs_to",
+      "from": "sql-database",
+      "to": "databases",
+      "cardinality": "many-to-one",
+      "kind": "containment",
+      "description": "SQLDatabase is grouped under Databases."
+    },
+    {
+      "id": "cosmos-db-database-belongs-to-databases",
+      "name": "belongs_to",
+      "from": "cosmos-db-database",
+      "to": "databases",
+      "cardinality": "many-to-one",
+      "kind": "containment",
+      "description": "CosmosDBDatabase is grouped under Databases."
+    },
+    {
+      "id": "healthcare-data-solutions-belongs-to-industry-solutions",
+      "name": "belongs_to",
+      "from": "healthcare-data-solutions",
+      "to": "industry-solutions",
+      "cardinality": "many-to-one",
+      "kind": "containment",
+      "description": "HealthcareDataSolutions is grouped under IndustrySolutions."
+    },
+    {
+      "id": "dax-copilot-integration-belongs-to-industry-solutions",
+      "name": "belongs_to",
+      "from": "dax-copilot-integration",
+      "to": "industry-solutions",
+      "cardinality": "many-to-one",
+      "kind": "containment",
+      "description": "DAXCopilotIntegration is grouped under IndustrySolutions."
+    },
+    {
+      "id": "nonprofit-data-solutions-belongs-to-industry-solutions",
+      "name": "belongs_to",
+      "from": "nonprofit-data-solutions",
+      "to": "industry-solutions",
+      "cardinality": "many-to-one",
+      "kind": "containment",
+      "description": "NonprofitDataSolutions is grouped under IndustrySolutions."
+    },
+    {
+      "id": "sql-database-replicates-to-onelake",
+      "name": "replicates_to",
+      "from": "sql-database",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "SQL Database data is automatically replicated into OneLake near real time in an analytics-ready format."
+    },
+    {
+      "id": "sql-database-exposes-sql-endpoint",
+      "name": "provisions",
+      "from": "sql-database",
+      "to": "sql-endpoint",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "Creating a SQL Database in Fabric automatically creates a read-only SQL analytics endpoint over its replicated Delta tables.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/database/sql/sql-analytics-endpoint",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "warehouse-exposes-sql-endpoint",
+      "name": "provisions",
+      "from": "warehouse",
+      "to": "sql-endpoint",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "A Fabric Warehouse automatically provisions a SQL analytics endpoint for querying its OneLake data with T-SQL.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-warehouse/data-warehousing#sql-analytics-endpoint-of-the-lakehouse",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "cosmos-db-database-replicates-to-onelake",
+      "name": "replicates_to",
+      "from": "cosmos-db-database",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "Cosmos DB data is automatically made available in OneLake in Delta Parquet format."
+    },
+    {
+      "id": "mounted-data-factory-surfaces-data-pipelines",
+      "name": "surfaces_pipelines",
+      "from": "mounted-data-factory",
+      "to": "data-pipeline",
+      "cardinality": "one-to-many",
+      "kind": "integration",
+      "description": "A mounted Azure Data Factory item surfaces its existing pipelines for viewing, editing, validation, and triggering from Fabric while execution remains in Azure Data Factory."
+    },
+    {
+      "id": "data-pipeline-orchestrates-copy-job",
+      "name": "orchestrates",
+      "from": "data-pipeline",
+      "to": "copy-job",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric data pipeline can run a Copy job as an activity and chain it with other orchestration steps."
+    },
+    {
+      "id": "data-pipeline-orchestrates-data-build-tool-job",
+      "name": "orchestrates",
+      "from": "data-pipeline",
+      "to": "data-build-tool-job",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric data pipeline can run a dbt job activity as part of an end-to-end workflow."
+    },
+    {
+      "id": "data-pipeline-orchestrates-dataflow",
+      "name": "orchestrates",
+      "from": "data-pipeline",
+      "to": "dataflow",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric data pipeline can run Dataflow Gen2 as an activity for reusable Power Query transformations."
+    },
+    {
+      "id": "data-pipeline-loads-lakehouse",
+      "name": "loads_into",
+      "from": "data-pipeline",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Fabric data pipelines can ingest and transform data into Lakehouse tables and files."
+    },
+    {
+      "id": "data-pipeline-loads-warehouse",
+      "name": "loads_into",
+      "from": "data-pipeline",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Fabric data pipelines can ingest, load, and transform data into Warehouse tables."
+    },
+    {
+      "id": "data-pipeline-loads-sql-database",
+      "name": "loads_into",
+      "from": "data-pipeline",
+      "to": "sql-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Fabric data pipeline can use the Fabric SQL Database connector as a copy destination.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-pipeline-loads-kql-database",
+      "name": "loads_into",
+      "from": "data-pipeline",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Fabric data pipeline can use the Fabric KQL Database connector as a copy destination.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "copy-job-loads-lakehouse",
+      "name": "loads_into",
+      "from": "copy-job",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Copy Job can use a Fabric Lakehouse as a copy destination.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "copy-job-loads-warehouse",
+      "name": "loads_into",
+      "from": "copy-job",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Copy Job can use a Fabric Data Warehouse as a copy destination.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "copy-job-loads-sql-database",
+      "name": "loads_into",
+      "from": "copy-job",
+      "to": "sql-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Copy Job can use a Fabric SQL Database as a copy destination.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-build-tool-job-transforms-warehouse",
+      "name": "transforms",
+      "from": "data-build-tool-job",
+      "to": "warehouse",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A Fabric dbt job can compile and execute SQL transformations against a configured Fabric Data Warehouse."
+    },
+    {
+      "id": "notebook-uses-environment",
+      "name": "uses_environment",
+      "from": "notebook",
+      "to": "environment",
+      "cardinality": "many-to-one",
+      "kind": "integration",
+      "description": "A Fabric notebook can use an Environment for its Spark runtime, compute settings, and libraries."
+    },
+    {
+      "id": "spark-job-definition-uses-environment",
+      "name": "uses_environment",
+      "from": "spark-job-definition",
+      "to": "environment",
+      "cardinality": "many-to-one",
+      "kind": "integration",
+      "description": "A Spark job definition can use a Fabric Environment for runtime and library configuration."
+    },
+    {
+      "id": "notebook-processes-lakehouse",
+      "name": "processes_data_in",
+      "from": "notebook",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Fabric notebooks can read, transform, and write Lakehouse tables and files with Apache Spark."
+    },
+    {
+      "id": "notebook-queries-warehouse",
+      "name": "queries",
+      "from": "notebook",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric T-SQL notebook can connect to a Warehouse and run queries against its tables.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-analyze-data-notebook",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "notebook-queries-kql-database",
+      "name": "queries",
+      "from": "notebook",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric notebook can add a KQL Database as a data source and run KQL queries against it.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/notebooks",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "spark-job-definition-processes-lakehouse",
+      "name": "processes_data_in",
+      "from": "spark-job-definition",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Spark job definition requires a default Lakehouse context and can process data hosted there."
+    },
+    {
+      "id": "graphql-api-exposes-lakehouse",
+      "name": "exposes_data_from",
+      "from": "graphql-api",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric API for GraphQL can expose selected Lakehouse tables and objects to downstream applications."
+    },
+    {
+      "id": "graphql-api-exposes-warehouse",
+      "name": "exposes_data_from",
+      "from": "graphql-api",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric API for GraphQL can expose selected Warehouse objects through one generated endpoint.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-engineering/api-graphql-overview#supported-data-sources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "graphql-api-exposes-sql-database",
+      "name": "exposes_data_from",
+      "from": "graphql-api",
+      "to": "sql-database",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric API for GraphQL can expose selected Fabric SQL Database objects.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-engineering/api-graphql-overview#supported-data-sources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "graphql-api-exposes-mirrored-database",
+      "name": "exposes_data_from",
+      "from": "graphql-api",
+      "to": "mirrored-database",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric API for GraphQL can expose selected mirrored database objects through the SQL analytics endpoint.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-engineering/api-graphql-overview#supported-data-sources",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "azure-databricks-storage-stores-in-onelake",
+      "name": "stores_in",
+      "from": "azure-databricks-storage",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "An Azure Databricks Storage item provisions a OneLake path that Azure Databricks can use as a Unity Catalog external location."
+    },
+    {
+      "id": "snowflake-database-replicates-to-onelake",
+      "name": "replicates_to",
+      "from": "snowflake-database",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "Snowflake mirroring continuously makes managed data and supported Iceberg metadata available through OneLake."
+    },
+    {
+      "id": "notebook-logs-runs-to-ml-experiment",
+      "name": "logs_runs_to",
+      "from": "notebook",
+      "to": "ml-experiment",
+      "cardinality": "many-to-one",
+      "kind": "integration",
+      "description": "Fabric notebooks can use MLflow tracking to record training runs, parameters, and metrics in an ML experiment."
+    },
+    {
+      "id": "ml-experiment-registers-ml-model",
+      "name": "registers_model",
+      "from": "ml-experiment",
+      "to": "ml-model",
+      "cardinality": "one-to-many",
+      "kind": "integration",
+      "description": "A selected experiment run can be registered as a versioned Fabric ML model for scoring or deployment."
+    },
+    {
+      "id": "warehouse-stores-in-onelake",
+      "name": "stores_in",
+      "from": "warehouse",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "Fabric Warehouse tables are stored in OneLake as Delta data for use across Fabric engines."
+    },
+    {
+      "id": "lakehouse-exposes-sql-endpoint",
+      "name": "exposes_sql_endpoint",
+      "from": "lakehouse",
+      "to": "sql-endpoint",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "Fabric automatically generates a read-only SQL analytics endpoint for each Lakehouse."
+    },
+    {
+      "id": "mirrored-database-replicates-to-onelake",
+      "name": "replicates_to",
+      "from": "mirrored-database",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A mirrored database keeps an analytics-ready copy of supported source data synchronized in OneLake."
+    },
+    {
+      "id": "mirrored-database-exposes-sql-endpoint",
+      "name": "exposes_sql_endpoint",
+      "from": "mirrored-database",
+      "to": "sql-endpoint",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "Fabric automatically generates a read-only SQL analytics endpoint for each mirrored database.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/mirroring/open-mirroring#what-analytics-experiences-are-built-in",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "mirrored-warehouse-unifies-in-onelake",
+      "name": "unifies_in",
+      "from": "mirrored-warehouse",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A mirrored external warehouse is surfaced through the shared OneLake namespace for Fabric analytics."
+    },
+    {
+      "id": "mirrored-catalog-unifies-in-onelake",
+      "name": "unifies_in",
+      "from": "mirrored-catalog",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A mirrored external catalog adds its metadata and supported data access paths to the OneLake namespace."
+    },
+    {
+      "id": "mirrored-azure-databricks-catalog-unifies-in-onelake",
+      "name": "unifies_in",
+      "from": "mirrored-azure-databricks-catalog",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A mirrored Azure Databricks Unity Catalog is made available through OneLake shortcuts for SQL, Spark, and downstream analytics."
+    },
+    {
+      "id": "datamart-provides-semantic-model",
+      "name": "provides_semantic_model",
+      "from": "datamart",
+      "to": "semantic-model",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "A Power BI datamart includes a semantic model that can be reused for reporting and visualization."
+    },
+    {
+      "id": "semantic-model-uses-lakehouse-data",
+      "name": "uses_data_from",
+      "from": "semantic-model",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Power BI semantic model can use Lakehouse Delta tables through Direct Lake or the SQL analytics endpoint."
+    },
+    {
+      "id": "semantic-model-uses-warehouse-data",
+      "name": "uses_data_from",
+      "from": "semantic-model",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Power BI semantic model can be created from selected Fabric Warehouse tables for governed analytics."
+    },
+    {
+      "id": "semantic-model-uses-mirrored-database-data",
+      "name": "uses_data_from",
+      "from": "semantic-model",
+      "to": "mirrored-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Power BI semantic model can use selected tables from a Fabric mirrored database.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "semantic-model-builds-report",
+      "name": "builds_report",
+      "from": "semantic-model",
+      "to": "report",
+      "cardinality": "one-to-many",
+      "kind": "integration",
+      "description": "Power BI reports are built on reusable semantic models that supply their data and business logic."
+    },
+    {
+      "id": "paginated-report-uses-semantic-model",
+      "name": "uses_data_from",
+      "from": "paginated-report",
+      "to": "semantic-model",
+      "cardinality": "many-to-one",
+      "kind": "integration",
+      "description": "A Power BI paginated report can use a Power BI semantic model as an embedded data source."
+    },
+    {
+      "id": "report-pins-visuals-to-dashboard",
+      "name": "pins_visuals_to",
+      "from": "report",
+      "to": "dashboard",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Power BI report visuals can be pinned as tiles on a Power BI dashboard."
+    },
+    {
+      "id": "dataflow-loads-warehouse",
+      "name": "loads_into",
+      "from": "dataflow",
+      "to": "warehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Dataflow Gen2 can transform source data and load its output into Fabric Warehouse tables."
+    },
+    {
+      "id": "dataflow-loads-lakehouse",
+      "name": "loads_into",
+      "from": "dataflow",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Dataflow Gen2 can transform source data and load its output into Fabric Lakehouse tables or files.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "dataflow-loads-sql-database",
+      "name": "loads_into",
+      "from": "dataflow",
+      "to": "sql-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Dataflow Gen2 can transform source data and load its output into a Fabric SQL Database.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "dataflow-loads-kql-database",
+      "name": "loads_into",
+      "from": "dataflow",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Dataflow Gen2 can transform source data and load its output into a Fabric KQL Database.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "dataflow-uses-connection",
+      "name": "uses_connection",
+      "from": "dataflow",
+      "to": "connection",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Dataflow Gen2 uses configured connector connections to read from and write to supported data stores.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/connector-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "org-app-packages-report",
+      "name": "packages",
+      "from": "org-app",
+      "to": "report",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI org app packages reports and related governed content for distribution."
+    },
+    {
+      "id": "org-app-packages-paginated-report",
+      "name": "packages",
+      "from": "org-app",
+      "to": "paginated-report",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI org app can include paginated reports as governed content for consumers.",
+      "sourceUrl": "https://learn.microsoft.com/power-bi/explore-reports/org-app-items",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "org-app-packages-notebook",
+      "name": "packages",
+      "from": "org-app",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI org app can include Fabric notebooks as governed content for consumers.",
+      "sourceUrl": "https://learn.microsoft.com/power-bi/explore-reports/org-app-items",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "org-app-packages-kql-dashboard",
+      "name": "packages",
+      "from": "org-app",
+      "to": "kql-dashboard",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI org app can include Real-Time Dashboards as governed content for consumers.",
+      "sourceUrl": "https://learn.microsoft.com/power-bi/explore-reports/org-app-items",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "org-app-audience-filters-org-app",
+      "name": "filters_content_in",
+      "from": "org-app-audience",
+      "to": "org-app",
+      "cardinality": "many-to-one",
+      "kind": "integration",
+      "description": "An org app audience controls which reports, dashboards, and other content a group sees in the app."
+    },
+    {
+      "id": "scorecard-uses-semantic-model",
+      "name": "tracks_measures_from",
+      "from": "scorecard",
+      "to": "semantic-model",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Power BI scorecard goals can track measures and refreshed values from connected semantic models."
+    },
+    {
+      "id": "healthcare-data-solutions-provisions-lakehouse",
+      "name": "provisions_lakehouse",
+      "from": "healthcare-data-solutions",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Healthcare data solutions use medallion Lakehouse layers to ingest, transform, and prepare healthcare data for analytics and AI."
+    },
+    {
+      "id": "dax-copilot-integration-ingests-to-lakehouse",
+      "name": "ingests_into",
+      "from": "dax-copilot-integration",
+      "to": "lakehouse",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "DAX Copilot integration brings conversational transcripts, audio, and summaries into a configured Fabric Lakehouse."
+    },
+    {
+      "id": "nonprofit-data-solutions-provisions-lakehouse",
+      "name": "provisions_lakehouse",
+      "from": "nonprofit-data-solutions",
+      "to": "lakehouse",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "Nonprofit data solutions use pipelines, notebooks, and medallion Lakehouse layers to prepare a nonprofit data model for analytics."
+    },
+    {
+      "id": "data-agent-uses-digital-twin-builder",
+      "name": "uses_context_from",
+      "from": "data-agent",
+      "to": "digital-twin-builder",
+      "cardinality": "many-to-many",
+      "description": "A Fabric Data Agent can provide generative Q&A over contextualized Digital Twin Builder data through its ontology.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/overview#explore-your-data-in-digital-twin-builder",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "kql-dashboard-triggers-reflex",
+      "name": "creates_alert_in",
+      "from": "kql-dashboard",
+      "to": "reflex",
+      "cardinality": "many-to-many",
+      "description": "A Real-Time Dashboard tile can create an Activator rule that monitors its query results for specified conditions.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-get-data-real-time-dashboard",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "kql-database-connects-to-sql-endpoint",
+      "name": "connects_to",
+      "from": "kql-database",
+      "to": "sql-endpoint",
+      "cardinality": "many-to-one",
+      "description": "When Eventhouse OneLake availability and sync are enabled, Analyze data with creates a SQL analytics endpoint connection for a KQL Database.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/eventhouse-analyze-data-with#analyze-data-by-using-the-sql-analytics-endpoint",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-stores-in-lakehouse",
+      "name": "stores_in",
+      "from": "digital-twin-builder",
+      "to": "lakehouse",
+      "cardinality": "one-to-one",
+      "description": "Digital Twin Builder stores mapped ontology data in a companion Lakehouse created in the workspace.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/explore-connect-dashboard#shortcut-digital-twin-builder-preview-data-into-a-kql-database",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-visualizes-in-report",
+      "name": "visualizes_in",
+      "from": "digital-twin-builder",
+      "to": "report",
+      "cardinality": "many-to-many",
+      "description": "Digital Twin Builder ontology data can be visualized and analyzed in Power BI reports.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/concept-integrating-fabric#power-bi",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-visualizes-in-kql-dashboard",
+      "name": "visualizes_in",
+      "from": "digital-twin-builder",
+      "to": "kql-dashboard",
+      "cardinality": "many-to-many",
+      "description": "Digital Twin Builder ontology data can be visualized in Real-Time Dashboards.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/concept-integrating-fabric#real-time-dashboards",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-alerts-with-reflex",
+      "name": "alerts_with",
+      "from": "digital-twin-builder",
+      "to": "reflex",
+      "cardinality": "many-to-many",
+      "description": "Digital Twin Builder data shown in a service dashboard can use Activator to trigger ontology-based alerts and actions.",
+      "kind": "integration",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/concept-integrating-fabric#activator",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "digital-twin-builder-projects-to-kql-database",
+      "name": "projects_data_to",
+      "from": "digital-twin-builder",
+      "to": "kql-database",
+      "cardinality": "many-to-many",
+      "description": "Digital Twin Builder data can be projected into a KQL Database through OneLake shortcuts and generated Eventhouse functions.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/explore-connect-dashboard",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "ml-model-trains-on-digital-twin-builder-data",
+      "name": "trains_on_data_from",
+      "from": "ml-model",
+      "to": "digital-twin-builder",
+      "cardinality": "many-to-many",
+      "description": "Fabric machine learning models can be trained on contextualized Digital Twin Builder data stored in OneLake.",
+      "kind": "data-flow",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/digital-twin-builder/overview#explore-your-data-in-digital-twin-builder",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "cosmos-db-database-exposes-sql-endpoint",
+      "name": "provisions",
+      "from": "cosmos-db-database",
+      "to": "sql-endpoint",
+      "cardinality": "one-to-one",
+      "kind": "integration",
+      "description": "Cosmos DB in Fabric makes its mirrored OneLake data available through a read-only SQL analytics endpoint.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/database/cosmos-db/mirror-onelake#sql-analytics-endpoint-queries",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "data-build-tool-job-transforms-lakehouse",
+      "name": "transforms",
+      "from": "data-build-tool-job",
+      "to": "lakehouse",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "A Fabric dbt job can use the Fabric Lakehouse adapter to run managed SQL transformations against a configured Lakehouse.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/dbt-job-overview#supported-adapters-and-runtime",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "notebook-registers-ml-model",
+      "name": "registers_model",
+      "from": "notebook",
+      "to": "ml-model",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric notebook can use MLflow autologging to register a trained model as a versioned ML Model item.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-science/tutorial-data-science-train-models",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "notebook-queries-cosmos-db-database",
+      "name": "queries",
+      "from": "notebook",
+      "to": "cosmos-db-database",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Fabric notebook can use the Cosmos DB Spark connector to read, write, and query a Cosmos DB Database in Fabric.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/database/cosmos-db/how-to-use-spark-notebooks",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "semantic-model-uses-dataflow-data",
+      "name": "uses_data_from",
+      "from": "semantic-model",
+      "to": "dataflow",
+      "cardinality": "many-to-many",
+      "kind": "data-flow",
+      "description": "A Power BI semantic model can consume Dataflow Gen2 tables through the supported dataflow connector.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/data-factory/dataflow-gen2-migrate-from-dataflow-gen1-scenarios#migration-scenarios",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "semantic-model-exports-to-onelake",
+      "name": "exports_to",
+      "from": "semantic-model",
+      "to": "one-lake",
+      "cardinality": "many-to-one",
+      "kind": "data-flow",
+      "description": "When OneLake integration is enabled for a supported import semantic model, refreshes export its model tables as Delta tables in OneLake.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/enterprise/powerbi/onelake-integration-overview",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "paginated-report-uses-sql-endpoint",
+      "name": "uses_data_from",
+      "from": "paginated-report",
+      "to": "sql-endpoint",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI paginated report can query a Fabric Lakehouse through its SQL analytics endpoint.",
+      "sourceUrl": "https://learn.microsoft.com/power-bi/paginated-reports/paginated-reports-data-sources#considerations-and-limitations",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "report-triggers-reflex",
+      "name": "creates_alert_in",
+      "from": "report",
+      "to": "reflex",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI report or report visual can create an alert rule in a new or existing Fabric Activator item.",
+      "sourceUrl": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-get-data-power-bi",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "scorecard-connects-to-report",
+      "name": "tracks_value_from",
+      "from": "scorecard",
+      "to": "report",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "A Power BI scorecard goal can connect its current or target value to a data point in an existing Power BI report.",
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/service-goals-create-connected",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "healthcare-data-solutions-provisions-environment",
+      "name": "provisions",
+      "from": "healthcare-data-solutions",
+      "to": "environment",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Healthcare data foundations deploy a configured Fabric Environment with the runtime and libraries required by the solution.",
+      "sourceUrl": "https://learn.microsoft.com/industry/healthcare/healthcare-data-solutions/deploy#artifacts",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "healthcare-data-solutions-provisions-data-pipeline",
+      "name": "provisions",
+      "from": "healthcare-data-solutions",
+      "to": "data-pipeline",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Healthcare data foundations deploy a Data Pipeline that orchestrates end-to-end clinical data ingestion.",
+      "sourceUrl": "https://learn.microsoft.com/industry/healthcare/healthcare-data-solutions/deploy#artifacts",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "healthcare-data-solutions-provisions-notebook",
+      "name": "provisions",
+      "from": "healthcare-data-solutions",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Healthcare data foundations deploy preconfigured Fabric notebooks for configuration, ingestion, flattening, and file processing.",
+      "sourceUrl": "https://learn.microsoft.com/industry/healthcare/healthcare-data-solutions/deploy#artifacts",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "nonprofit-data-solutions-provisions-data-pipeline",
+      "name": "provisions",
+      "from": "nonprofit-data-solutions",
+      "to": "data-pipeline",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Nonprofit data solutions include Pipelines that orchestrate ingestion, transformation, and enrichment.",
+      "sourceUrl": "https://learn.microsoft.com/industry/nonprofit/architecture-nonprofit-data-solutions#core-solutions",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "nonprofit-data-solutions-provisions-notebook",
+      "name": "provisions",
+      "from": "nonprofit-data-solutions",
+      "to": "notebook",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Nonprofit data solutions include Notebooks that execute transformation and enrichment logic with PySpark.",
+      "sourceUrl": "https://learn.microsoft.com/industry/nonprofit/architecture-nonprofit-data-solutions#core-solutions",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "nonprofit-data-solutions-provisions-semantic-model",
+      "name": "provisions",
+      "from": "nonprofit-data-solutions",
+      "to": "semantic-model",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Nonprofit data solutions include a Direct Lake Semantic Model over the gold Lakehouse SQL analytics endpoint.",
+      "sourceUrl": "https://learn.microsoft.com/industry/nonprofit/architecture-nonprofit-data-solutions#core-solutions",
+      "verifiedOn": "2026-08-12"
+    },
+    {
+      "id": "nonprofit-data-solutions-provisions-report",
+      "name": "provisions",
+      "from": "nonprofit-data-solutions",
+      "to": "report",
+      "cardinality": "many-to-many",
+      "kind": "integration",
+      "description": "Nonprofit data solutions include Power BI reports as their reporting and visualization layer.",
+      "sourceUrl": "https://learn.microsoft.com/industry/nonprofit/architecture-nonprofit-data-solutions#core-solutions",
+      "verifiedOn": "2026-08-12"
+    }
+  ]
+}

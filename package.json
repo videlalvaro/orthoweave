@@ -1,0 +1,67 @@
+{
+  "name": "orthoweave",
+  "version": "0.1.0",
+  "description": "Deterministic compound-graph layout with shared orthogonal edge routing for Node.js.",
+  "license": "MIT",
+  "author": "Alvaro Videla",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "docs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/videlalvaro/orthoweave.git"
+  },
+  "bugs": {
+    "url": "https://github.com/videlalvaro/orthoweave/issues"
+  },
+  "homepage": "https://github.com/videlalvaro/orthoweave#readme",
+  "keywords": [
+    "compound-graph",
+    "diagram",
+    "edge-routing",
+    "elk",
+    "graph-layout",
+    "orthogonal-routing",
+    "route-optimization"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build && npm test",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "elkjs": "^0.12.0",
+    "highs": "^1.15.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.10"
+  }
+}
